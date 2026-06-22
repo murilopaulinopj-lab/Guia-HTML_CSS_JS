@@ -1,0 +1,116 @@
+<svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" font-family="'Courier New', monospace">
+  <!-- Background -->
+  <rect width="800" height="480" fill="#0f1117"/>
+
+  <!-- Glow effect -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6c63ff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0f1117" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="800" height="480" fill="url(#glow)"/>
+
+  <!-- Editor window -->
+  <rect x="60" y="40" width="680" height="400" rx="12" fill="#1e2030" stroke="#2d3150" stroke-width="1.5"/>
+
+  <!-- Window title bar -->
+  <rect x="60" y="40" width="680" height="38" rx="12" fill="#252840"/>
+  <rect x="60" y="60" width="680" height="18" fill="#252840"/>
+
+  <!-- Traffic lights -->
+  <circle cx="92" cy="59" r="7" fill="#ff5f57"/>
+  <circle cx="116" cy="59" r="7" fill="#febc2e"/>
+  <circle cx="140" cy="59" r="7" fill="#28c840"/>
+
+  <!-- File tab -->
+  <rect x="170" y="44" width="120" height="30" rx="5" fill="#1e2030"/>
+  <text x="200" y="63" fill="#9da5c9" font-size="12">index.html</text>
+
+  <!-- Line numbers -->
+  <rect x="60" y="78" width="44" height="362" fill="#191c2a"/>
+
+  <!-- Line numbers text -->
+  <text x="75" y="108" fill="#3d4166" font-size="12" text-anchor="middle">1</text>
+  <text x="75" y="134" fill="#3d4166" font-size="12" text-anchor="middle">2</text>
+  <text x="75" y="160" fill="#3d4166" font-size="12" text-anchor="middle">3</text>
+  <text x="75" y="186" fill="#3d4166" font-size="12" text-anchor="middle">4</text>
+  <text x="75" y="212" fill="#3d4166" font-size="12" text-anchor="middle">5</text>
+  <text x="75" y="238" fill="#3d4166" font-size="12" text-anchor="middle">6</text>
+  <text x="75" y="264" fill="#3d4166" font-size="12" text-anchor="middle">7</text>
+  <text x="75" y="290" fill="#3d4166" font-size="12" text-anchor="middle">8</text>
+  <text x="75" y="316" fill="#3d4166" font-size="12" text-anchor="middle">9</text>
+  <text x="75" y="342" fill="#3d4166" font-size="12" text-anchor="middle">10</text>
+  <text x="75" y="368" fill="#3d4166" font-size="12" text-anchor="middle">11</text>
+  <text x="75" y="394" fill="#3d4166" font-size="12" text-anchor="middle">12</text>
+  <text x="75" y="420" fill="#3d4166" font-size="12" text-anchor="middle">13</text>
+
+  <!-- Highlight line 5 -->
+  <rect x="104" y="200" width="636" height="26" fill="#2a2d4a" opacity="0.6"/>
+
+  <!-- Code content -->
+  <!-- Line 1 -->
+  <text x="116" y="108" fill="#9da5c9" font-size="13">&lt;!DOCTYPE <tspan fill="#e06c75">html</tspan>&gt;</text>
+
+  <!-- Line 2 -->
+  <text x="116" y="134" fill="#9da5c9" font-size="13">&lt;<tspan fill="#e06c75">html</tspan> <tspan fill="#d19a66">lang</tspan>=<tspan fill="#98c379">"pt-br"</tspan>&gt;</text>
+
+  <!-- Line 3 -->
+  <text x="116" y="160" fill="#9da5c9" font-size="13">  &lt;<tspan fill="#e06c75">head</tspan>&gt;</text>
+
+  <!-- Line 4 -->
+  <text x="116" y="186" fill="#9da5c9" font-size="13">    &lt;<tspan fill="#e06c75">title</tspan>&gt;<tspan fill="#abb2bf">Minha Página</tspan>&lt;/<tspan fill="#e06c75">title</tspan>&gt;</text>
+
+  <!-- Line 5 (highlighted - CSS) -->
+  <text x="116" y="212" fill="#9da5c9" font-size="13">    &lt;<tspan fill="#e06c75">style</tspan>&gt; <tspan fill="#c678dd">body</tspan> { <tspan fill="#d19a66">color</tspan>: <tspan fill="#98c379">#333</tspan>; } &lt;/<tspan fill="#e06c75">style</tspan>&gt;</text>
+
+  <!-- Line 6 -->
+  <text x="116" y="238" fill="#9da5c9" font-size="13">  &lt;/<tspan fill="#e06c75">head</tspan>&gt;</text>
+
+  <!-- Line 7 -->
+  <text x="116" y="264" fill="#9da5c9" font-size="13">  &lt;<tspan fill="#e06c75">body</tspan>&gt;</text>
+
+  <!-- Line 8 -->
+  <text x="116" y="290" fill="#9da5c9" font-size="13">    &lt;<tspan fill="#e06c75">h1</tspan> <tspan fill="#d19a66">id</tspan>=<tspan fill="#98c379">"titulo"</tspan>&gt;<tspan fill="#abb2bf">Olá, Mundo!</tspan>&lt;/<tspan fill="#e06c75">h1</tspan>&gt;</text>
+
+  <!-- Line 9 -->
+  <text x="116" y="316" fill="#9da5c9" font-size="13">    &lt;<tspan fill="#e06c75">p</tspan>&gt;<tspan fill="#abb2bf">Bem-vindo à web.</tspan>&lt;/<tspan fill="#e06c75">p</tspan>&gt;</text>
+
+  <!-- Line 10 -->
+  <text x="116" y="342" fill="#9da5c9" font-size="13">    &lt;<tspan fill="#e06c75">button</tspan> <tspan fill="#d19a66">onclick</tspan>=<tspan fill="#98c379">"mudarCor()"</tspan>&gt;<tspan fill="#abb2bf">Clique!</tspan>&lt;/<tspan fill="#e06c75">button</tspan>&gt;</text>
+
+  <!-- Line 11 -->
+  <text x="116" y="368" fill="#9da5c9" font-size="13">    &lt;<tspan fill="#e06c75">script</tspan>&gt;</text>
+
+  <!-- Line 12 -->
+  <text x="116" y="394" fill="#9da5c9" font-size="13">      <tspan fill="#c678dd">function</tspan> <tspan fill="#61afef">mudarCor</tspan>() { <tspan fill="#abb2bf">...</tspan> }</text>
+
+  <!-- Line 13 -->
+  <text x="116" y="420" fill="#9da5c9" font-size="13">    &lt;/<tspan fill="#e06c75">script</tspan>&gt;</text>
+
+  <!-- Cursor blink effect -->
+  <rect x="116" y="408" width="2" height="16" fill="#6c63ff" opacity="0.9"/>
+
+  <!-- Floating labels -->
+  <!-- HTML badge -->
+  <rect x="90" y="420" width="0" height="0" fill="none"/>
+
+  <!-- Bottom bar -->
+  <rect x="60" y="416" width="680" height="24" rx="0" fill="#1a1d30"/>
+  <rect x="60" y="428" width="680" height="12" rx="0" fill="#1a1d30"/>
+  <rect x="60" y="428" width="680" height="12" rx="12" fill="#1a1d30"/>
+  <text x="116" y="432" fill="#5c6285" font-size="10">HTML • CSS • JavaScript  |  UTF-8  |  Salvo</text>
+
+  <!-- Floating tag labels -->
+  <rect x="580" y="90" width="60" height="22" rx="4" fill="#6c63ff" opacity="0.9"/>
+  <text x="610" y="105" fill="white" font-size="11" text-anchor="middle" font-weight="bold">HTML</text>
+
+  <rect x="648" y="90" width="50" height="22" rx="4" fill="#e06c75" opacity="0.9"/>
+  <text x="673" y="105" fill="white" font-size="11" text-anchor="middle" font-weight="bold">CSS</text>
+
+  <rect x="706" y="90" width="24" height="22" rx="4" fill="#febc2e" opacity="0.9"/>
+  <text x="718" y="105" fill="#1e2030" font-size="11" text-anchor="middle" font-weight="bold">JS</text>
+</svg>

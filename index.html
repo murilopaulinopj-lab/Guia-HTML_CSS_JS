@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprenda HTML, CSS e JavaScript</title>
+
+  <!--
+  ================================================================
+    ÁREA DE ESTUDO #1 — O QUE É O <head>?
+
+    Tudo dentro do <head> NÃO aparece na tela.
+    Serve para configurar a página: título, fontes e estilos.
+
+    As três linhas abaixo carregam fontes do Google Fonts.
+    Sem elas, o CSS usa fontes genéricas do sistema.
+  ================================================================
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!--
+  ================================================================
+    ÁREA DE ESTUDO #2 — VINCULANDO O CSS EXTERNO
+
+    Em vez de escrever o CSS aqui dentro com <style>,
+    usamos <link> para carregar um arquivo .css separado.
+
+    rel="stylesheet" → diz ao navegador que é uma folha de estilos
+    href="..."       → caminho até o arquivo CSS
+    
+    ESTRUTURA DE PASTAS:
+    /index.html        ← este arquivo
+    /css/estilos.css   ← arquivo de estilos
+    /js/scripts.js     ← arquivo de JavaScript
+    /images/           ← pasta de imagens
+  ================================================================
+  -->
+  <link rel="stylesheet" href="css/estilos.css" />
+
+</head>
+
+<!--
+================================================================
+  ÁREA DE ESTUDO #3 — O QUE É O <body>?
+
+  Tudo que está dentro do <body> APARECE NA TELA.
+  Cada tag HTML tem um propósito semântico (significado):
+
+    <header>   → cabeçalho da página
+    <nav>      → menu de navegação
+    <main>     → conteúdo principal (usar só uma vez)
+    <section>  → seção temática do conteúdo
+    <footer>   → rodapé da página
+    <div>      → bloco genérico sem significado semântico
+    <span>     → texto inline sem significado semântico
+    <h1>–<h6> → títulos (h1 = mais importante, h6 = menos)
+    <p>        → parágrafo de texto
+    <a>        → link (âncora)
+    <img>      → imagem
+    <button>   → botão clicável
+    <input>    → campo de entrada de dados
+    <select>   → lista de opções
+    <table>    → tabela
+    <strong>   → texto em negrito (com ênfase semântica)
+    <code>     → trecho de código inline
+    <pre>      → bloco de texto pré-formatado
+================================================================
+-->
+<body>
+
+  <!-- ====================================================
+    HEADER — Cabeçalho fixo no topo da página
+    
+    O CSS faz ele ficar "grudado" no topo com:
+    position: sticky; top: 0;
+  ====================================================== -->
+  <header>
+    <div class="container header-inner">
+
+      <!-- Logo / Nome do site -->
+      <span class="logo">&lt;WebAulas /&gt;</span>
+
+      <!-- Navegação — links com âncoras (#id) rolam até a seção -->
+      <nav>
+        <a href="#html">HTML</a>
+        <a href="#css">CSS</a>
+        <a href="#js">JavaScript</a>
+        <a href="#pratica">Prática</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- ====================================================
+    MAIN — Conteúdo principal da página
+    Use <main> apenas uma vez por página.
+  ====================================================== -->
+  <main>
+
+    <!-- ── HERO ─────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="container">
+
+        <div class="hero-badge">Guia prático para iniciantes</div>
+
+        <h1>
+          Entenda como a web<br>
+          <span>realmente funciona</span>
+        </h1>
+
+        <p>
+          Aprenda os três pilares de toda página da internet:
+          <strong>HTML</strong>, <strong>CSS</strong> e <strong>JavaScript</strong>.
+          Com esse conhecimento você consegue criar e <strong>personalizar</strong> qualquer site.
+        </p>
+
+        <!--
+          A tag <img> precisa de dois atributos obrigatórios:
+            src → caminho da imagem (relativo ao index.html)
+            alt → descrição da imagem (acessibilidade e SEO)
+          
+          Não tem tag de fechamento: <img ... /> ou apenas <img ...>
+        -->
+        <div class="hero-img">
+          <img
+            src="images/hero-code.svg"
+            alt="Editor de código mostrando HTML, CSS e JavaScript"
+          />
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── OS TRÊS PILARES ──────────────────────────────── -->
+    <section class="secao">
+      <div class="container">
+
+        <div class="section-label">Fundamentos</div>
+        <h2 class="titulo-secao">Os 3 pilares da web</h2>
+        <p class="sub-secao">
+          Toda página que você acessa no navegador é construída
+          com esses três elementos trabalhando juntos.
+        </p>
+
+        <!--
+          .card-grid usa CSS Grid para criar colunas automáticas.
+          Veja como isso é definido no arquivo css/estilos.css.
+        -->
+        <div class="card-grid">
+
+          <div class="card-pilar">
+            <div class="icone">🏗️</div>
+            <h3 style="color:#e06c75;">HTML</h3>
+            <p>É a <strong>estrutura</strong>. Define o que existe na página:
+               títulos, textos, imagens, botões, links.</p>
+          </div>
+
+          <div class="card-pilar">
+            <div class="icone">🎨</div>
+            <h3 style="color:#6c63ff;">CSS</h3>
+            <p>É o <strong>visual</strong>. Controla cores, fontes, tamanhos,
+               espaçamentos e o layout da página.</p>
+          </div>
+
+          <div class="card-pilar">
+            <div class="icone">⚡</div>
+            <h3 style="color:#f7df1e;">JavaScript</h3>
+            <p>É o <strong>comportamento</strong>. Faz a página reagir ao usuário:
+               cliques, animações, dados dinâmicos.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SEÇÃO HTML ────────────────────────────────────── -->
+    <!--
+      id="html" → permite o link <a href="#html"> da nav
+      rolar a página até aqui
+    -->
+    <section class="secao" id="html">
+      <div class="container">
+
+        <div class="section-label">Pilar 1</div>
+        <h2 class="titulo-secao" style="color:#e06c75;">HTML — A Estrutura</h2>
+        <p class="sub-secao">
+          HTML usa <strong>tags</strong> para marcar o conteúdo.
+          Cada tag tem abertura <code style="color:#e06c75;">&lt;tag&gt;</code>
+          e fechamento <code style="color:#e06c75;">&lt;/tag&gt;</code>.
+        </p>
+
+        <div class="card">
+          <h3 style="margin-bottom:16px;">Tags essenciais</h3>
+
+          <!--
+            <table> → tabela
+            <thead> → cabeçalho da tabela
+            <tbody> → corpo da tabela
+            <tr>    → linha (table row)
+            <th>    → célula de cabeçalho (table header)
+            <td>    → célula de dado (table data)
+          -->
+          <table class="attr-table">
+            <thead>
+              <tr>
+                <th>Tag</th>
+                <th>O que faz</th>
+                <th>Exemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>&lt;h1&gt; … &lt;h6&gt;</td>
+                <td>Títulos. h1 é o maior, h6 o menor.</td>
+                <td><code style="color:#98c379;">&lt;h1&gt;Meu Site&lt;/h1&gt;</code></td>
+              </tr>
+              <tr>
+                <td>&lt;p&gt;</td>
+                <td>Parágrafo de texto.</td>
+                <td><code style="color:#98c379;">&lt;p&gt;Olá!&lt;/p&gt;</code></td>
+              </tr>
+              <tr>
+                <td>&lt;a&gt;</td>
+                <td>Link clicável. Usa o atributo <em>href</em>.</td>
+                <td><code style="color:#98c379;">&lt;a href="url"&gt;Clique&lt;/a&gt;</code></td>
+              </tr>
+              <tr>
+                <td>&lt;img&gt;</td>
+                <td>Imagem. Usa <em>src</em> e <em>alt</em>. Sem fechamento.</td>
+                <td><code style="color:#98c379;">&lt;img src="foto.jpg" alt="..."&gt;</code></td>
+              </tr>
+              <tr>
+                <td>&lt;div&gt;</td>
+                <td>Bloco genérico para agrupar elementos.</td>
+                <td><code style="color:#98c379;">&lt;div class="card"&gt;...&lt;/div&gt;</code></td>
+              </tr>
+              <tr>
+                <td>&lt;button&gt;</td>
+                <td>Botão clicável.</td>
+                <td><code style="color:#98c379;">&lt;button&gt;Enviar&lt;/button&gt;</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Bloco de código com syntax highlight manual -->
+          <div class="code-block" style="margin-top:24px;">
+            <pre><span class="c-comt">&lt;!-- Estrutura básica de uma página --&gt;</span>
+<span class="c-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="c-tag">&lt;html</span> <span class="c-attr">lang</span>=<span class="c-string">"pt-br"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;head&gt;</span>
+    <span class="c-tag">&lt;title&gt;</span>Minha Página<span class="c-tag">&lt;/title&gt;</span>
+  <span class="c-tag">&lt;/head&gt;</span>
+  <span class="c-tag">&lt;body&gt;</span>
+    <span class="c-tag">&lt;h1&gt;</span>Olá, mundo!<span class="c-tag">&lt;/h1&gt;</span>
+    <span class="c-tag">&lt;p&gt;</span>Este é meu primeiro site.<span class="c-tag">&lt;/p&gt;</span>
+  <span class="c-tag">&lt;/body&gt;</span>
+<span class="c-tag">&lt;/html&gt;</span></pre>
+          </div>
+
+          <div class="info-box">
+            <strong>💡 Atributos</strong> são informações extras dentro da tag de abertura.
+            Ex: <code>&lt;img <strong>src</strong>="foto.jpg" <strong>alt</strong>="Foto"&gt;</code>
+            — aqui <em>src</em> e <em>alt</em> são atributos.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── SEÇÃO CSS ─────────────────────────────────────── -->
+    <section class="secao" id="css">
+      <div class="container">
+
+        <div class="section-label">Pilar 2</div>
+        <h2 class="titulo-secao" style="color:#6c63ff;">CSS — O Visual</h2>
+        <p class="sub-secao">
+          CSS funciona com <strong>seletores</strong> e <strong>declarações</strong>.
+          Você seleciona um elemento e diz como ele deve parecer.
+        </p>
+
+        <div class="card">
+          <h3 style="margin-bottom:16px;">Anatomia do CSS</h3>
+
+          <div class="code-block">
+            <pre><span class="c-comt">/* seletor { propriedade: valor; } */</span>
+
+<span class="c-prop">h1</span> {
+  <span class="c-attr">color</span>:        <span class="c-val">navy</span>;    <span class="c-comt">/* cor do texto    */</span>
+  <span class="c-attr">font-size</span>:   <span class="c-val">2rem</span>;    <span class="c-comt">/* tamanho da fonte */</span>
+  <span class="c-attr">margin-top</span>:  <span class="c-val">24px</span>;    <span class="c-comt">/* espaço acima    */</span>
+}
+
+<span class="c-comt">/* .classe → afeta elementos com class="card" */</span>
+<span class="c-prop">.card</span> {
+  <span class="c-attr">background</span>:    <span class="c-val">#ffffff</span>;
+  <span class="c-attr">border-radius</span>: <span class="c-val">12px</span>;  <span class="c-comt">/* bordas arredondadas */</span>
+  <span class="c-attr">padding</span>:       <span class="c-val">24px</span>;  <span class="c-comt">/* espaço interno */</span>
+}
+
+<span class="c-comt">/* #id → afeta o elemento com id="botao-principal" */</span>
+<span class="c-prop">#botao-principal</span> {
+  <span class="c-attr">background</span>: <span class="c-val">#6c63ff</span>;
+  <span class="c-attr">color</span>:      <span class="c-val">white</span>;
+}</pre>
+          </div>
+
+          <div style="margin-top:24px;">
+            <h3 style="margin-bottom:12px;">Propriedades mais usadas</h3>
+            <table class="attr-table">
+              <thead>
+                <tr>
+                  <th>Propriedade</th>
+                  <th>O que controla</th>
+                  <th>Exemplo de valor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>color</td><td>Cor do texto</td><td>red / #ff0000 / rgb(255,0,0)</td></tr>
+                <tr><td>background</td><td>Cor/imagem de fundo</td><td>#ffffff / url('bg.jpg')</td></tr>
+                <tr><td>font-size</td><td>Tamanho da fonte</td><td>16px / 1rem / 1.2em</td></tr>
+                <tr><td>font-weight</td><td>Espessura da fonte</td><td>400 (normal) / 700 (negrito)</td></tr>
+                <tr><td>padding</td><td>Espaço interno (dentro da borda)</td><td>16px / 8px 16px</td></tr>
+                <tr><td>margin</td><td>Espaço externo (fora da borda)</td><td>0 auto / 24px 0</td></tr>
+                <tr><td>border-radius</td><td>Arredondamento das bordas</td><td>8px / 50%</td></tr>
+                <tr><td>display</td><td>Tipo de exibição do elemento</td><td>flex / block / none</td></tr>
+                <tr><td>width / height</td><td>Largura e altura</td><td>100% / 300px / auto</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── SEÇÃO JAVASCRIPT ──────────────────────────────── -->
+    <section class="secao" id="js">
+      <div class="container">
+
+        <div class="section-label">Pilar 3</div>
+        <h2 class="titulo-secao" style="color:#f7df1e;">JavaScript — O Comportamento</h2>
+        <p class="sub-secao">
+          JavaScript manipula a página em tempo real, respondendo a ações do usuário.
+          O ponto de entrada é o <strong>DOM</strong> — a representação da página em memória.
+        </p>
+
+        <div class="card">
+          <h3 style="margin-bottom:16px;">Conceitos essenciais</h3>
+
+          <div class="code-block">
+            <pre><span class="c-comt">// 1. Selecionar elemento pelo id</span>
+<span class="c-key">const</span> titulo = document.<span class="c-fn">getElementById</span>(<span class="c-string">'meu-titulo'</span>);
+
+<span class="c-comt">// 2. Selecionar pelo seletor CSS (mais flexível)</span>
+<span class="c-key">const</span> botao = document.<span class="c-fn">querySelector</span>(<span class="c-string">'.meu-botao'</span>);
+
+<span class="c-comt">// 3. Alterar o texto de um elemento</span>
+titulo.textContent = <span class="c-string">'Novo título!'</span>;
+
+<span class="c-comt">// 4. Alterar estilos CSS via JavaScript</span>
+titulo.style.color    = <span class="c-string">'#6c63ff'</span>;
+titulo.style.fontSize = <span class="c-string">'2rem'</span>;
+
+<span class="c-comt">// 5. Adicionar/remover classes CSS</span>
+titulo.classList.<span class="c-fn">add</span>(<span class="c-string">'destaque'</span>);
+titulo.classList.<span class="c-fn">remove</span>(<span class="c-string">'destaque'</span>);
+
+<span class="c-comt">// 6. Reagir a eventos (clique, digitação...)</span>
+botao.<span class="c-fn">addEventListener</span>(<span class="c-string">'click'</span>, <span class="c-key">function</span>() {
+  <span class="c-fn">alert</span>(<span class="c-string">'Você clicou!'</span>);
+});
+
+<span class="c-comt">// 7. Criar um elemento e inserir na página</span>
+<span class="c-key">const</span> novo = document.<span class="c-fn">createElement</span>(<span class="c-string">'p'</span>);
+novo.textContent = <span class="c-string">'Novo parágrafo!'</span>;
+document.body.<span class="c-fn">appendChild</span>(novo);</pre>
+          </div>
+
+          <div class="info-box" style="margin-top:16px;">
+            <strong>💡 DOM</strong> = Document Object Model. É como o JavaScript enxerga o HTML.
+            Pense numa árvore: <code>&lt;html&gt;</code> é a raiz, cada tag é um galho
+            que você pode selecionar e modificar.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── ÁREA DE PRÁTICA INTERATIVA ───────────────────── -->
+    <section class="secao" id="pratica">
+      <div class="container">
+
+        <div class="section-label">Mão na massa</div>
+        <h2 class="titulo-secao">Experimente ao vivo</h2>
+        <p class="sub-secao">
+          Clique nos botões e veja o JavaScript alterando o HTML e o CSS em tempo real.
+          Todo o código que faz isso funcionar está em <code>js/scripts.js</code>.
+        </p>
+
+        <!-- DEMO 1: Alterar texto, cor e tamanho -->
+        <div class="demo-area">
+          <h3>Demo 1 — Alterar texto e cor</h3>
+
+          <div class="controles">
+            <label for="input-texto">Texto:</label>
+            <input type="text" id="input-texto" value="Olá, mundo!" style="width:200px;" />
+
+            <label for="input-cor">Cor:</label>
+            <input type="color" id="input-cor" value="#6c63ff" />
+
+            <label for="select-tamanho">Tamanho:</label>
+            <select id="select-tamanho">
+              <option value="1rem">Pequeno</option>
+              <option value="1.4rem" selected>Médio</option>
+              <option value="2rem">Grande</option>
+              <option value="3rem">Gigante</option>
+            </select>
+
+            <!--
+              onclick="nomeFuncao()" → chama a função JS ao clicar.
+              As funções estão definidas em js/scripts.js.
+            -->
+            <button class="btn btn-primario"  onclick="aplicarTexto()">Aplicar</button>
+            <button class="btn btn-outline"   onclick="resetarTexto()">Resetar</button>
+          </div>
+
+          <div class="resultado-box">
+            <span id="texto-demo">Olá, mundo!</span>
+          </div>
+
+          <div class="code-block" style="margin-top:16px;">
+            <pre><span class="c-comt">// Função em js/scripts.js que executa ao clicar "Aplicar":</span>
+<span class="c-key">function</span> <span class="c-fn">aplicarTexto</span>() {
+  <span class="c-key">const</span> el    = document.<span class="c-fn">getElementById</span>(<span class="c-string">'texto-demo'</span>);
+  <span class="c-key">const</span> texto = document.<span class="c-fn">getElementById</span>(<span class="c-string">'input-texto'</span>).value;
+  <span class="c-key">const</span> cor   = document.<span class="c-fn">getElementById</span>(<span class="c-string">'input-cor'</span>).value;
+  <span class="c-key">const</span> tam   = document.<span class="c-fn">getElementById</span>(<span class="c-string">'select-tamanho'</span>).value;
+
+  el.textContent    = texto;  <span class="c-comt">// muda o texto</span>
+  el.style.color    = cor;    <span class="c-comt">// muda a cor</span>
+  el.style.fontSize = tam;    <span class="c-comt">// muda o tamanho</span>
+}</pre>
+          </div>
+        </div>
+
+
+        <!-- DEMO 2: Adicionar e remover classes CSS -->
+        <div class="demo-area" style="margin-top:20px;">
+          <h3>Demo 2 — Adicionar e remover classes CSS</h3>
+
+          <div class="controles">
+            <button class="btn btn-primario"   onclick="adicionarClasse('destaque')">+ .destaque</button>
+            <button class="btn btn-secundario" onclick="adicionarClasse('negrito')">+ .negrito</button>
+            <button class="btn btn-outline"    onclick="limparClasses()">Remover tudo</button>
+          </div>
+
+          <div class="resultado-box">
+            <p id="paragrafo-demo" style="font-size:1.1rem; transition: all 0.3s;">
+              Este parágrafo muda quando você adiciona classes CSS a ele.
+            </p>
+          </div>
+
+          <div id="classes-ativas">
+            <span style="color:#7b82a8; font-size:0.85rem;">Classes ativas: nenhuma</span>
+          </div>
+
+          <div class="code-block" style="margin-top:16px;">
+            <pre><span class="c-comt">/* Classes definidas em css/estilos.css e aplicadas pelo JS: */</span>
+<span class="c-prop">.destaque</span> {
+  <span class="c-attr">background</span>:   <span class="c-val">rgba(108, 99, 255, 0.15)</span>;
+  <span class="c-attr">border-left</span>:  <span class="c-val">3px solid #6c63ff</span>;
+  <span class="c-attr">padding</span>:      <span class="c-val">12px 16px</span>;
+}
+<span class="c-prop">.negrito</span> {
+  <span class="c-attr">font-weight</span>: <span class="c-val">700</span>;
+  <span class="c-attr">color</span>:       <span class="c-val">#f7df1e</span>;
+}</pre>
+          </div>
+        </div>
+
+
+        <!-- DEMO 3: Criar elementos dinamicamente -->
+        <div class="demo-area" style="margin-top:20px;">
+          <h3>Demo 3 — Criar elementos na página</h3>
+
+          <div class="controles">
+            <input
+              type="text"
+              id="input-novo-item"
+              placeholder="Digite algo e pressione Enter..."
+              style="width:280px;"
+            />
+            <button class="btn btn-primario" onclick="adicionarItem()">+ Adicionar</button>
+            <button class="btn btn-outline"  onclick="limparLista()">Limpar lista</button>
+          </div>
+
+          <div
+            class="resultado-box"
+            id="lista-container"
+            style="flex-direction:column; align-items:flex-start; gap:8px; min-height:100px;"
+          >
+            <span style="color:#7b82a8; font-size:0.9rem;">
+              Nenhum item ainda. Adicione o primeiro! 👆
+            </span>
+          </div>
+
+          <div class="code-block" style="margin-top:16px;">
+            <pre><span class="c-comt">// Como o JS cria e insere um novo elemento (em js/scripts.js):</span>
+<span class="c-key">const</span> item = document.<span class="c-fn">createElement</span>(<span class="c-string">'div'</span>);  <span class="c-comt">// cria</span>
+item.textContent  = texto;                        <span class="c-comt">// preenche</span>
+item.className    = <span class="c-string">'item-lista'</span>;               <span class="c-comt">// estiliza</span>
+container.<span class="c-fn">appendChild</span>(item);                  <span class="c-comt">// insere</span></pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── PRÓXIMOS PASSOS ───────────────────────────────── -->
+    <section class="secao">
+      <div class="container" style="text-align:center;">
+
+        <div class="section-label" style="justify-content:center;">Próximos passos</div>
+        <h2 style="margin-bottom:16px;">O que aprender depois?</h2>
+        <p style="max-width:520px; margin:0 auto 40px;">
+          Com esses fundamentos você já consegue criar e editar páginas.
+          O próximo passo é praticar e publicar na internet.
+        </p>
+
+        <div class="card-grid">
+          <div class="card" style="text-align:left;">
+            <div style="font-size:1.8rem; margin-bottom:12px;">🌐</div>
+            <h3 style="margin-bottom:8px;">Hospedagem gratuita</h3>
+            <p>Use o <strong>GitHub Pages</strong> ou <strong>Vercel</strong>
+               para publicar sua página na internet em minutos, sem custo.</p>
+          </div>
+          <div class="card" style="text-align:left;">
+            <div style="font-size:1.8rem; margin-bottom:12px;">📁</div>
+            <h3 style="margin-bottom:8px;">Organização de arquivos</h3>
+            <p>Separe sempre: <code>index.html</code>, <code>css/</code>,
+               <code>js/</code>, <code>images/</code> — como neste projeto!</p>
+          </div>
+          <div class="card" style="text-align:left;">
+            <div style="font-size:1.8rem; margin-bottom:12px;">🔍</div>
+            <h3 style="margin-bottom:8px;">Inspecionar qualquer site</h3>
+            <p>Clique com o botão direito em qualquer página →
+               <strong>Inspecionar</strong>. Você vê o HTML e CSS de qualquer site!</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ====================================================
+    FOOTER — Rodapé da página
+  ====================================================== -->
+  <footer>
+    <p>Material didático de apoio — <strong>WebAulas</strong></p>
+    <p>Feito com 💜 usando HTML, CSS e JavaScript separados</p>
+  </footer>
+
+
+  <!--
+  ================================================================
+    ÁREA DE ESTUDO #4 — VINCULANDO O JAVASCRIPT EXTERNO
+
+    O <script src="..."> carrega o arquivo JS.
+    Ele fica AQUI, no final do <body>, por um motivo importante:
+    o navegador lê o HTML de cima para baixo.
+    
+    Se o script ficasse no <head>, ele tentaria acessar elementos
+    como #texto-demo antes deles existirem — e daria erro.
+    
+    Colocando no final, TODOS os elementos já foram criados
+    quando o JavaScript começa a rodar.
+  ================================================================
+  -->
+  <script src="js/scripts.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,564 @@
+/* ================================================================
+   estilos.css — Folha de estilos da página WebAulas
+   
+   COMO USAR:
+   Para vincular este arquivo ao HTML, coloque dentro do <head>:
+   <link rel="stylesheet" href="css/estilos.css">
+   
+   ESTRUTURA DESTE ARQUIVO:
+   1. Variáveis CSS (cores, fontes, tamanhos)
+   2. Reset & Base
+   3. Tipografia
+   4. Layout (container, seções)
+   5. Header / Navegação
+   6. Hero
+   7. Cards
+   8. Blocos de código (syntax highlight)
+   9. Área interativa (demos)
+   10. Inputs, Selects, Botões
+   11. Tabelas
+   12. Caixas de resultado e informação
+   13. Rodapé
+   14. Responsividade (@media)
+================================================================ */
+
+
+/* ── 1. VARIÁVEIS CSS ────────────────────────────────────────────
+   :root representa o elemento raiz da página (<html>).
+   Variáveis definidas aqui ficam disponíveis em todo o CSS.
+   Sintaxe para usar: var(--nome-da-variavel)
+   
+   Vantagem: para mudar a cor principal da página inteira,
+   basta alterar --cor-primaria aqui, em UM lugar só.
+── */
+:root {
+  /* Cores */
+  --cor-fundo:      #0f1117;
+  --cor-card:       #1a1d2e;
+  --cor-borda:      #2d3150;
+  --cor-primaria:   #6c63ff;   /* roxo/índigo — cor principal */
+  --cor-secundaria: #ff6584;   /* rosa — cor de destaque */
+  --cor-js:         #f7df1e;   /* amarelo — cor do JavaScript */
+  --cor-texto:      #cdd3f5;
+  --cor-texto-sub:  #7b82a8;
+
+  /* Fontes */
+  --fonte-body:   'Inter', sans-serif;
+  --fonte-codigo: 'Fira Code', monospace;
+
+  /* Utilitários */
+  --raio:  12px;
+  --sombra: 0 4px 24px rgba(108, 99, 255, 0.12);
+}
+
+
+/* ── 2. RESET & BASE ─────────────────────────────────────────────
+   Navegadores aplicam estilos padrão diferentes entre si.
+   O "reset" padroniza isso para que a página fique igual
+   em Chrome, Firefox, Safari, Edge etc.
+── */
+*, *::before, *::after {
+  box-sizing: border-box; /* o padding NÃO aumenta o tamanho do elemento */
+  margin: 0;
+  padding: 0;
+}
+
+/* "body" afeta o corpo INTEIRO da página */
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-body);
+  line-height: 1.7;
+  scroll-behavior: smooth; /* rolagem suave ao clicar em âncoras (#id) */
+}
+
+
+/* ── 3. TIPOGRAFIA ───────────────────────────────────────────────
+   clamp(min, preferido, max) = tamanho responsivo automático.
+   A fonte cresce com a tela, mas não passa do máximo.
+── */
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.15; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p  { color: var(--cor-texto-sub); }
+
+
+/* ── 4. LAYOUT ───────────────────────────────────────────────────
+   .container limita a largura do conteúdo e centraliza na tela.
+   margin: 0 auto = sem margem em cima/baixo, automático nos lados.
+── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.secao {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.secao:last-child {
+  border-bottom: none;
+}
+
+.titulo-secao { margin-bottom: 8px; }
+.sub-secao    { margin-bottom: 32px; max-width: 580px; }
+
+
+/* ── 5. HEADER / NAVEGAÇÃO ───────────────────────────────────────
+   position: sticky = o header fica "colado" no topo ao rolar.
+   backdrop-filter: blur = efeito de vidro fosco.
+── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100; /* fica na frente de todos os outros elementos */
+  background: rgba(15, 17, 23, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cor-borda);
+  padding: 14px 24px;
+}
+
+.header-inner {
+  display: flex;             /* coloca filhos lado a lado */
+  align-items: center;       /* alinha verticalmente ao centro */
+  justify-content: space-between; /* um de cada lado */
+}
+
+.logo {
+  font-weight: 700;
+  color: var(--cor-primaria);
+  font-size: 1.1rem;
+}
+
+nav {
+  display: flex;
+  gap: 24px; /* espaço entre os links */
+}
+
+nav a {
+  color: var(--cor-texto-sub);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--cor-primaria);
+}
+
+
+/* ── 6. HERO ─────────────────────────────────────────────────────
+   A seção principal de entrada da página.
+── */
+.hero {
+  padding: 80px 0 60px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(108, 99, 255, 0.15);
+  color: var(--cor-primaria);
+  border: 1px solid rgba(108, 99, 255, 0.3);
+  border-radius: 99px;   /* valor alto = pill/cápsula */
+  padding: 6px 18px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+/* Gradiente de cor no texto do título */
+.hero h1 span {
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero > .container > p {
+  max-width: 560px;
+  margin: 20px auto 0;
+  font-size: 1.1rem;
+}
+
+.hero-img {
+  margin: 20px auto 0;
+  max-width: 700px;
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-borda);
+  overflow: hidden;  /* a imagem não vaza para fora do border-radius */
+  box-shadow: var(--sombra);
+}
+
+.hero-img img {
+  width: 100%;
+  display: block;   /* remove espaço extra abaixo da imagem */
+}
+
+
+/* ── 7. CARDS ────────────────────────────────────────────────────
+   .card-grid usa CSS Grid para criar colunas automáticas.
+   auto-fit + minmax = cria colunas que cabem na tela,
+   com mínimo de 240px cada.
+── */
+.card {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 28px 32px;
+  margin-top: 24px;
+  box-shadow: var(--sombra);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.card-pilar {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+/* :hover aplica estilos quando o mouse passa por cima */
+.card-pilar:hover {
+  transform: translateY(-4px);  /* sobe 4px */
+  border-color: var(--cor-primaria);
+}
+
+.card-pilar .icone {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+
+.card-pilar h3 {
+  margin-bottom: 8px;
+}
+
+/* Rótulo de seção com linha decorativa */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-primaria);
+  margin-bottom: 12px;
+}
+
+/* ::after cria um elemento visual DEPOIS do conteúdo, só com CSS */
+.section-label::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--cor-primaria);
+}
+
+
+/* ── 8. BLOCOS DE CÓDIGO ─────────────────────────────────────────
+   Usados para mostrar exemplos de código com visual de editor.
+── */
+.code-block {
+  background: #0a0c14;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-top: 16px;
+  overflow-x: auto; /* scroll horizontal se o código for longo */
+}
+
+.code-block pre {
+  font-family: var(--fonte-codigo);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: #abb2bf;
+  white-space: pre; /* preserva espaços e quebras de linha */
+}
+
+/* Classes de syntax highlight — colorem partes do código */
+.c-tag    { color: #e06c75; }            /* tags HTML: <h1>, <div> */
+.c-attr   { color: #d19a66; }            /* atributos: src, href */
+.c-string { color: #98c379; }            /* strings/valores: "url" */
+.c-prop   { color: #c678dd; }            /* propriedades CSS: color */
+.c-val    { color: #56b6c2; }            /* valores CSS: 12px, red */
+.c-fn     { color: #61afef; }            /* funções JS: getElementById */
+.c-key    { color: #c678dd; }            /* palavras-chave: const, function */
+.c-num    { color: #d19a66; }            /* números */
+.c-comt   { color: #5c6370; font-style: italic; } /* comentários */
+
+
+/* ── 9. ÁREA INTERATIVA (DEMOS) ──────────────────────────────── */
+.demo-area {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 28px 32px;
+  margin-top: 24px;
+}
+
+.demo-area h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ::before adiciona o emoji ⚡ ANTES do título, só com CSS */
+.demo-area h3::before {
+  content: '⚡';
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;   /* quebra para próxima linha se não couber */
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.resultado-box {
+  background: #0a0c14;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 24px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+#texto-demo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+#classes-ativas {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+
+/* ── 10. INPUTS, SELECTS, BOTÕES ────────────────────────────────
+   Estilos para todos os controles de formulário da página.
+── */
+label {
+  font-size: 0.9rem;
+  color: var(--cor-texto-sub);
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="color"],
+select {
+  background: #0a0c14;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  color: var(--cor-texto);
+  padding: 8px 12px;
+  font-family: var(--fonte-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* :focus = quando o campo está selecionado (cursor dentro) */
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--cor-primaria);
+}
+
+input[type="color"] {
+  padding: 4px;
+  width: 44px;
+  height: 36px;
+  cursor: pointer;
+}
+
+/* Botão base */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s, transform 0.15s;
+  font-family: var(--fonte-body);
+}
+
+.btn:hover  { opacity: 0.85; }
+.btn:active { transform: scale(0.97); } /* aperta ligeiramente ao clicar */
+
+/* Variações do botão */
+.btn-primario   { background: var(--cor-primaria);   color: white; }
+.btn-secundario { background: var(--cor-secundaria); color: white; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+}
+.btn-outline:hover { border-color: var(--cor-primaria); }
+
+
+/* ── 11. TABELAS ─────────────────────────────────────────────── */
+.attr-table {
+  width: 100%;
+  border-collapse: collapse; /* remove espaço entre bordas das células */
+  margin-top: 16px;
+  font-size: 0.88rem;
+}
+
+.attr-table th {
+  text-align: left;
+  padding: 10px 14px;
+  background: rgba(108, 99, 255, 0.1);
+  color: var(--cor-primaria);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.attr-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(45, 49, 80, 0.5);
+  color: var(--cor-texto-sub);
+  vertical-align: top;
+}
+
+.attr-table td:first-child {
+  font-family: var(--fonte-codigo);
+  color: #d19a66;
+  white-space: nowrap;
+}
+
+
+/* ── 12. CAIXAS DE RESULTADO E INFORMAÇÃO ───────────────────── */
+.info-box {
+  border-left: 3px solid var(--cor-primaria);
+  background: rgba(108, 99, 255, 0.07);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.info-box strong {
+  color: var(--cor-primaria);
+}
+
+/* Classes dinâmicas aplicadas pelo JavaScript (Demo 2) */
+.destaque {
+  background: rgba(108, 99, 255, 0.15);
+  border-left: 3px solid var(--cor-primaria);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  color: var(--cor-texto) !important;
+}
+
+.negrito {
+  font-weight: 700;
+  color: var(--cor-js) !important;
+}
+
+/* Animação para itens novos na lista (Demo 3) */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.item-lista {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #98c379;
+  font-size: 0.95rem;
+  animation: slideIn 0.25s ease;
+  width: 100%;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.item-lista .numero {
+  color: var(--cor-texto-sub);
+  font-family: var(--fonte-codigo);
+  min-width: 20px;
+}
+
+.item-lista .conteudo {
+  flex: 1; /* ocupa todo o espaço disponível */
+}
+
+.item-lista .btn-remover {
+  background: none;
+  border: none;
+  color: var(--cor-texto-sub);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0 4px;
+  transition: color 0.2s;
+}
+
+.item-lista .btn-remover:hover {
+  color: var(--cor-secundaria);
+}
+
+/* Tag de classe ativa (Demo 2) */
+.tag-classe {
+  background: rgba(108, 99, 255, 0.15);
+  color: var(--cor-primaria);
+  border: 1px solid rgba(108, 99, 255, 0.3);
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-size: 0.82rem;
+  font-family: var(--fonte-codigo);
+}
+
+
+/* ── 13. RODAPÉ ─────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--cor-texto-sub);
+  font-size: 0.85rem;
+}
+
+footer p + p {
+  margin-top: 4px;
+}
+
+
+/* ── 14. RESPONSIVIDADE ──────────────────────────────────────────
+   @media aplica estilos APENAS quando a condição é verdadeira.
+   max-width: 600px = telas com até 600px de largura (celulares).
+── */
+@media (max-width: 600px) {
+  .card      { padding: 20px; }
+  .demo-area { padding: 20px; }
+
+  /* Em mobile, os controles ficam em coluna (um embaixo do outro) */
+  .controles {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 14px;
+  }
+}
